@@ -340,11 +340,13 @@ footer{text-align:center;padding:2.5rem 1rem calc(3rem + env(safe-area-inset-bot
 @media(min-width:760px){.openwhen{grid-template-columns:repeat(3,1fr);gap:1.3rem}}
 .ow{position:relative;aspect-ratio:4/3;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(160deg,rgba(28,22,64,.92),rgba(13,10,38,.92));box-shadow:0 0 20px rgba(245,194,107,.14),0 16px 36px rgba(0,0,0,.5);overflow:hidden;border:1px solid rgba(245,194,107,.35);display:grid;place-items:center;padding:1.2rem;text-align:center;transition:transform .3s,box-shadow .3s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .ow:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);box-shadow:0 0 30px rgba(245,194,107,.35),0 22px 44px rgba(0,0,0,.55)}
-.ow::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 50%,rgba(245,194,107,.1) 50%)}
+.ow::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(13,10,38,.28),rgba(13,10,38,.82))}
+.ow-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.ow-content{position:relative;z-index:2}
 .ow-icon{display:block;font-size:1.9rem;margin-bottom:.5rem;filter:drop-shadow(0 0 12px rgba(245,194,107,.5))}
 .ow-title{display:block;font-size:1.08rem;line-height:1.35;color:var(--ink);font-style:italic}
 .lang-hi .ow-title{font-style:normal;font-size:.95rem}
-.ow-seal{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb3c0,#c2183c);display:grid;place-items:center;color:#fff;font-size:.8rem;box-shadow:0 0 12px rgba(255,92,138,.6),0 3px 8px rgba(0,0,0,.4)}
+.ow-seal{position:absolute;z-index:3;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb3c0,#c2183c);display:grid;place-items:center;color:#fff;font-size:.8rem;box-shadow:0 0 12px rgba(255,92,138,.6),0 3px 8px rgba(0,0,0,.4)}
 .ow.read .ow-seal{background:radial-gradient(circle at 35% 35%,#ffe3a6,var(--gold));color:#2b1606;box-shadow:0 0 14px rgba(245,194,107,.7),0 3px 8px rgba(0,0,0,.4)}
 .modal{position:fixed;inset:0;z-index:45;background:rgba(3,4,12,.9);display:none;place-items:center;padding:1.25rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal.open{display:grid}
@@ -885,22 +887,22 @@ const CHAT = [
   { who:'me',  t:'9:45 PM', en:"Happy New Year, my love. Here's to many more.",                            hi:"नया साल मुबारक, मेरी जान। ऐसे ही सारे साल, साथ में।" },
 ];
 const OPENWHEN = [
-  { icon:'😢', title:{ en:"Open when you're sad",          hi:"जब उदास हो, तब खोलो" },
+  { icon:'😢', photo:PHOTO_FILES[5], title:{ en:"Open when you're sad",          hi:"जब उदास हो, तब खोलो" },
     body:{ en:"Hey… whatever it is, it won't last. But I will. Talk to me — I'm always here, even at 3 a.m.",
            hi:"सुनो… चाहे कुछ भी हो, ये वक़्त नहीं टिकेगा। पर मैं टिकूँगा। मुझसे बात करो — मैं हमेशा हूँ, तीन बजे रात को भी।" } },
-  { icon:'💌', title:{ en:"Open when you miss me",         hi:"जब मेरी याद आए, तब खोलो" },
+  { icon:'💌', photo:PHOTO_FILES[6], title:{ en:"Open when you miss me",         hi:"जब मेरी याद आए, तब खोलो" },
     body:{ en:"Close your eyes. Take a deep breath. That feeling? That's me, hugging you from far away. I miss you more.",
            hi:"आँखें बंद करो। एक गहरी साँस लो। यही एहसास? ये मैं हूँ, बहुत दूर से तुम्हें गले लगा रह{{ा|ी}} हूँ। मुझे तुम्हारी ज़्यादा याद आती है।" } },
-  { icon:'🌙', title:{ en:"Open when you can't sleep",     hi:"जब नींद न आए, तब खोलो" },
+  { icon:'🌙', photo:PHOTO_FILES[7], title:{ en:"Open when you can't sleep",     hi:"जब नींद न आए, तब खोलो" },
     body:{ en:"Can't sleep? Think of all the silly things we've laughed about. I bet you're smiling now. Good night, my love. Dream of me.",
            hi:"नींद नहीं आ रही? वो सारी बचकानी बातें सोचो जिन पर हम हँसे हैं। पक्का है, अभी मुस्कुरा रही हो। शुभ रात्रि, मेरी जान। मेरा सपना देखना।" } },
-  { icon:'🎉', title:{ en:"Open when you're happy",        hi:"जब ख़ुश हो, तब खोलो" },
+  { icon:'🎉', photo:PHOTO_FILES[8], title:{ en:"Open when you're happy",        hi:"जब ख़ुश हो, तब खोलो" },
     body:{ en:"Yesss! I love it when you're happy. Now tell me everything — I want to celebrate with you.",
            hi:"वाह! जब तुम ख़ुश होती हो, मुझे सबसे ज़्यादा ख़ुशी होती है। अब मुझे सब बताओ — मैं भी तुम्हारे साथ जश्न मनाना चाह{{ता|ती}} हूँ।" } },
-  { icon:'😠', title:{ en:"Open when you're angry at me",  hi:"जब मुझ पर ग़ुस्सा हो, तब खोलो" },
+  { icon:'😠', photo:PHOTO_FILES[9], title:{ en:"Open when you're angry at me",  hi:"जब मुझ पर ग़ुस्सा हो, तब खोलो" },
     body:{ en:"Okay okay, I'm sorry. Whatever it is, I'm sorry. You're right, I'm wrong — and you're still the cutest person alive. Hug?",
            hi:"अच्छा अच्छा, माफ़ कर दो। चाहे जो भी हो, मुझसे ग़लती हुई है। तुम सही हो, मैं ग़लत — और तुम फिर भी दुनिया की सबसे प्यारी इंसान हो। गला लगा लो?" } },
-  { icon:'🤗', title:{ en:"Open when you need a hug",      hi:"जब गले लगने का मन करे, तब खोलो" },
+  { icon:'🤗', photo:PHOTO_FILES[10], title:{ en:"Open when you need a hug",      hi:"जब गले लगने का मन करे, तब खोलो" },
     body:{ en:"I can't reach you right now, so here — the biggest, warmest, longest hug I have. Squeeze your pillow and pretend it's me. I love you.",
            hi:"अभी मैं तुम तक नहीं पहुँच सक{{ता|ती}}, इसलिए लो — मेरा सबसे बड़ा, सबसे गर्म और सबसे लंबा गला। तकिया दबा लो और सोचो वो मैं हूँ। मैं तुमसे प्यार कर{{ता|ती}} हूँ।" } },
 ];
@@ -1139,9 +1141,9 @@ const owRead = new Set();
 function renderOpenWhen() {
   $('#openWhenGrid').innerHTML = OPENWHEN.map((o, i) => `
     <div class="ow${owRead.has(i) ? ' read' : ''}" data-i="${i}" role="button" tabindex="0">
+      <img class="ow-photo" src="${photoSrc(o.photo)}" alt="" loading="lazy" decoding="async">
       <span class="ow-seal">${owRead.has(i) ? '✓' : '♥'}</span>
-      <span class="ow-icon">${o.icon}</span>
-      <span class="ow-title">${esc(pick(o.title))}</span>
+      <span class="ow-content"><span class="ow-icon">${o.icon}</span><span class="ow-title">${esc(pick(o.title))}</span></span>
     </div>`).join('');
 }
 function openOW(i) {
